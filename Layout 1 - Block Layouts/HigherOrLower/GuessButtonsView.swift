@@ -13,10 +13,18 @@ struct GuessButtonsView: View {
 
     var body: some View {
         VStack {
-
+            
             // Build the screen here.
-            Text("Challenge 3")
-
+            Text("Will the next card be higher or lower?")
+            
+            HStack{
+                Button("Higher"){
+                }
+                .buttonStyle(.borderedProminent)
+                Button("Lower") {
+                }
+                .buttonStyle(.borderedProminent)
+            }
         }
         .frame(width: 400, height: 300)
     }

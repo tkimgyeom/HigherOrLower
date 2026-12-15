@@ -51,12 +51,12 @@ struct HigherOrLowerView: View {
             // The two guesses, side by side.
             HStack {
                 Button("Higher") {
-                    game.score += 1
+                    game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
-
+                 
                 Button("Lower") {
-                    // Nothing happens yet.
+                    game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
             }

@@ -63,7 +63,11 @@ struct HigherOrLowerView: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(!game.hasNextCard)
             }
-
+            // A hint: how many cards in the deck are lower than the current card.
+            var lowerHint: String {
+                let lower: Int = lowerCount(cards: game.cards, current: game.currentCard)
+                return "Lower cards in this deck: \(lower)"
+            }
         }
         .padding()
         .frame(width: 420, height: 480)
@@ -99,6 +103,17 @@ struct HigherOrLowerView: View {
         if !game.hasNextCard {
             game.message = "Game over. Your score is \(game.score)."
         }
+    }
+    
+    // Counts how many cards in the deck are lower than the current card.
+    func lowerCount(cards: [Int], current: Int) -> Int {
+        var count: Int = 0
+        for card in cards {
+            if card < current {
+                count += 1
+            }
+        }
+        return count
     }
 }
 
